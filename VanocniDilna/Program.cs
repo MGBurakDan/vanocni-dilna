@@ -24,6 +24,7 @@ namespace VanocniDilna
             string nazevDarecku;
             string kontrola;
             double cenaDarku;
+            double celkovaCena = 0;
             int pocetDarecku = 0;
             do
             {
@@ -45,9 +46,11 @@ namespace VanocniDilna
                 Console.Write(i+". "+darek.Nazev+"cena: "+darek.Cena+", ");
                 i++;
                 pocetDarecku += 1;
+                celkovaCena += darek.Cena;
             }
             Console.WriteLine("");
             Console.WriteLine("pocet darku: "+pocetDarecku);
+            Console.WriteLine("celkova cena: "+ celkovaCena);
             Console.WriteLine("");
             Console.WriteLine("stiskni enter pro ukonceni");
 
