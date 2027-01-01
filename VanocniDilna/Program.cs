@@ -15,7 +15,9 @@ namespace VanocniDilna
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.WriteLine("Veselé Vánoce!");
 
-            Darecky();
+            //Darecky();
+            VypisStromek(9);
+
         }
 
         static void Darecky()
@@ -34,8 +36,8 @@ namespace VanocniDilna
                 if (kontrola == "") { break; }
                 Console.WriteLine("napis cenu darku");
                 cenaDarku = Convert.ToDouble(Console.ReadLine());
-                    
-                pytlikDarku.Add(new Darek(nazevDarecku, cenaDarku)); 
+
+                pytlikDarku.Add(new Darek(nazevDarecku, cenaDarku));
 
 
             } while (kontrola != "");
@@ -43,14 +45,14 @@ namespace VanocniDilna
             int i = 1;
             foreach (Darek darek in pytlikDarku)
             {
-                Console.Write(i+". "+darek.Nazev+"cena: "+darek.Cena+", ");
+                Console.Write(i + ". " + darek.Nazev + "cena: " + darek.Cena + ", ");
                 i++;
                 pocetDarecku += 1;
                 celkovaCena += darek.Cena;
             }
             Console.WriteLine("");
-            Console.WriteLine("pocet darku: "+pocetDarecku);
-            Console.WriteLine("celkova cena: "+ celkovaCena);
+            Console.WriteLine("pocet darku: " + pocetDarecku);
+            Console.WriteLine("celkova cena: " + celkovaCena);
             Console.WriteLine("");
             Console.WriteLine("stiskni enter pro ukonceni");
 
@@ -58,8 +60,26 @@ namespace VanocniDilna
             {
                 ConsoleKeyInfo input = Console.ReadKey();
                 if (input.Key == ConsoleKey.Enter) { return; }
-            } 
+            }
 
+        }
+
+        static void VypisStromek(int vyska)//4
+        {
+            int hvezdicekVRade = -1;
+            int maxHvezdicek = vyska + vyska - 1;
+            int stred = vyska;
+            string mezery;
+            string hvezdy;
+
+
+            for (int i = 1; i <= vyska; i++)
+            {
+                hvezdicekVRade +=2;
+                mezery = new string(' ', vyska - i);
+                hvezdy = new string('*', hvezdicekVRade);
+                Console.WriteLine(mezery + hvezdy + mezery);
+            }
         }
     }
 }
