@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Security.Authentication.ExtendedProtection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,23 +20,29 @@ namespace VanocniDilna
 
         static void Darecky()
         {
-            List<string> pytlikDarku = new List<string>();
+            List<Darek> pytlikDarku = new List<Darek>();
             string nazevDarecku;
             string kontrola;
+            double cenaDarku;
             int pocetDarecku = 0;
             do
             {
+                Console.WriteLine("napis nazev darku");
                 nazevDarecku = Console.ReadLine();
                 kontrola = nazevDarecku.Trim();
-                if (kontrola !="") {pytlikDarku.Add(nazevDarecku); }
+                if (kontrola == "") { break; }
+                Console.WriteLine("napis cenu darku");
+                cenaDarku = Convert.ToDouble(Console.ReadLine());
+                    
+                pytlikDarku.Add(new Darek(nazevDarecku, cenaDarku)); 
 
 
             } while (kontrola != "");
 
             int i = 1;
-            foreach (string darek in pytlikDarku)
+            foreach (Darek darek in pytlikDarku)
             {
-                Console.Write(i+". "+darek+", ");
+                Console.Write(i+". "+darek.Nazev+"cena: "+darek.Cena+", ");
                 i++;
                 pocetDarecku += 1;
             }

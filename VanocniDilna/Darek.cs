@@ -19,5 +19,15 @@ namespace VanocniDilna
                 _cena = cena;
             }
         }
+
+        public string Nazev
+        {
+            get { return _nazev; }
+        }
+
+        public double Cena
+        {
+            get { return _cena; }
+        }
     }
 }
