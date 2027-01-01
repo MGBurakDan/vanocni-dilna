@@ -64,7 +64,7 @@ namespace VanocniDilna
 
         }
 
-        static void VypisStromek(int vyska)//4
+        static void VypisStromek(int vyska)
         {
             int hvezdicekVRade = -1;
             int maxHvezdicek = vyska + vyska - 1;
@@ -79,6 +79,11 @@ namespace VanocniDilna
                 mezery = new string(' ', vyska - i);
                 hvezdy = new string('*', hvezdicekVRade);
                 Console.WriteLine(mezery + hvezdy + mezery);
+            }
+            for (int i = 0;i <= vyska/2; i++)
+            {
+                mezery = new string(' ', vyska - 1);
+                Console.WriteLine(mezery+"*"+ mezery);
             }
         }
     }
